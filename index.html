@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b4332">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Four Sauter">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <title>Assistant Four Gaz Sauter (LC 900 / LC 800 / L6810)</title>
+    <style>
+        /* =========================================================
+           VARIABLES & THÈME VERT FORÊT / SAUGE (MOBILE-FIRST)
+           ========================================================= */
+        :root {
+            --forest-950: #0d2219;
+            --forest-900: #1b4332;
+            --forest-800: #23533e;
+            --forest-700: #2d6a4f;
+            --forest-600: #40916c;
+            --sage-500: #74c69d;
+            --sage-400: #95d5b2;
+            --sage-300: #b7e4c7;
+            --sage-200: #d8f3dc;
+            --sage-100: #eaf4ec;
+            --sage-50: #f4f8f5;
+            --white: #ffffff;
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+            --amber-text: #92400e;
+            --amber-accent: #d97706;
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+            --shadow-md: 0 8px 24px rgba(27, 67, 50, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--sage-50);
+            color: var(--forest-950);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 14px 14px 48px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           EN-TÊTE
+           ========================================================= */
+        .header {
+            background: linear-gradient(135deg, var(--forest-900) 0%, var(--forest-700) 100%);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(216, 243, 220, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            color: var(--sage-200);
+            margin-top: 3px;
+        }
+
+        .badge-sole {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(13, 34, 25, 0.45);
+            border: 1px solid rgba(183, 228, 199, 0.35);
+            color: var(--sage-200);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           CARTES GÉNÉRALES
+           ========================================================= */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            border: 1px solid var(--sage-200);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--forest-700);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--forest-700);
+            display: inline-block;
+        }
+
+        /* =========================================================
+           RECHERCHE & PRÉRÉGLAGES
+           ========================================================= */
+        .search-row {
+            display: flex;
+            gap: 8px;
+            position: relative;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 42px 14px 16px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--sage-200);
+            background: var(--sage-50);
+            color: var(--forest-950);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--forest-700);
+            background: var(--white);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: var(--sage-200);
+            color: var(--forest-900);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clear-btn.visible {
+            display: flex;
+        }
+
+        .search-btn {
+            padding: 0 18px;
+            border-radius: var(--radius-lg);
+            border: none;
+            background: var(--forest-900);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: var(--forest-700);
+        }
+
+        .search-btn:active {
+            transform: scale(0.97);
+        }
+
+        .feedback-msg {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-text);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .feedback-msg.visible {
+            display: block;
+        }
+
+        .presets-wrap {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .presets-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--forest-700);
+            margin-bottom: 10px;
+        }
+
+        .presets-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preset-chip {
+            padding: 9px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--sage-300);
+            background: var(--sage-100);
+            color: var(--forest-900);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .preset-chip:hover {
+            background: var(--sage-200);
+        }
+
+        .preset-chip.active {
+            background: var(--forest-900);
+            color: var(--white);
+            border-color: var(--forest-900);
+            box-shadow: 0 4px 10px rgba(27, 67, 50, 0.22);
+        }
+
+        /* =========================================================
+           GRILLE RESPONSIVE (MOBILE 1 COL -> DESKTOP 2 COLS)
+           ========================================================= */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (min-width: 820px) {
+            body {
+                padding: 28px 20px 60px;
+            }
+            .main-grid {
+                grid-template-columns: 5fr 7fr;
+                gap: 20px;
+            }
+            .card {
+                padding: 22px;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* =========================================================
+           CADRAN THERMOSTAT INTERACTIF
+           ========================================================= */
+        .dial-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dial-stage {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0 8px;
+        }
+
+        .dial-svg {
+            width: 100%;
+            height: 100%;
+            user-select: none;
+        }
+
+        .dial-label {
+            cursor: pointer;
+            transition: fill 0.2s;
+        }
+
+        .dial-label:hover {
+            fill: var(--forest-600);
+        }
+
+        .dial-knob {
+            position: absolute;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, var(--forest-700) 0%, var(--forest-950) 100%);
+            border: 4px solid var(--sage-200);
+            box-shadow: 0 12px 24px rgba(13, 34, 25, 0.35), inset 0 2px 4px rgba(255,255,255,0.2);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dial-pointer {
+            width: 8px;
+            height: 26px;
+            background: var(--sage-300);
+            border-radius: 999px;
+            margin-top: 8px;
+            box-shadow: 0 0 10px rgba(183, 228, 199, 0.9);
+        }
+
+        .dial-center-readout {
+            position: absolute;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .dial-center-main {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .dial-center-sub {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--sage-200);
+            margin-top: 3px;
+        }
+
+        .dial-hint {
+            font-size: 0.76rem;
+            color: var(--forest-700);
+            text-align: center;
+        }
+
+        /* =========================================================
+           MINUTEUR INTÉGRÉ
+           ========================================================= */
+        .timer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .timer-input-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--forest-800);
+        }
+
+        .timer-input {
+            width: 60px;
+            padding: 6px 8px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1.5px solid var(--sage-300);
+            background: var(--sage-50);
+            color: var(--forest-950);
+            font-weight: 800;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .timer-screen {
+            background: var(--forest-950);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            border: 1px solid var(--forest-800);
+        }
+
+        .timer-digits {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--sage-200);
+            letter-spacing: 0.04em;
+        }
+
+        .timer-status {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--forest-800);
+            color: var(--sage-300);
+        }
+
+        .timer-status.running {
+            background: rgba(116, 198, 157, 0.2);
+            color: var(--sage-200);
+        }
+
+        .timer-status.paused {
+            background: rgba(217, 119, 6, 0.25);
+            color: #fcd34d;
+        }
+
+        .timer-status.done {
+            background: #f59e0b;
+            color: var(--forest-950);
+        }
+
+        .timer-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 13px 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: var(--forest-900);
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-700);
+        }
+
+        .btn-secondary {
+            padding: 13px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--sage-300);
+            background: var(--sage-100);
+            color: var(--forest-900);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--sage-200);
+        }
+
+        /* =========================================================
+           CARTE RÉCAPITULATIVE & GRADINS
+           ========================================================= */
+        .result-badge {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--sage-200);
+            color: var(--forest-900);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .dish-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--forest-950);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .dish-note {
+            margin-top: 10px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            background: var(--sage-50);
+            border: 1px solid var(--sage-200);
+            font-size: 0.86rem;
+            color: var(--forest-800);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        @media (max-width: 520px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-box {
+            background: var(--sage-50);
+            border: 1px solid var(--sage-200);
+            border-radius: var(--radius-lg);
+            padding: 13px;
+        }
+
+        .stat-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--forest-700);
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--forest-900);
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        .stat-sub {
+            font-size: 0.76rem;
+            color: var(--forest-700);
+            margin-top: 2px;
+        }
+
+        /* Visualiseur de la cavité du four (4 gradins + sole gaz) */
+        .oven-cavity {
+            background: var(--forest-950);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .rack-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .rack-row.active {
+            background: rgba(116, 198, 157, 0.2);
+            border: 1px solid rgba(183, 228, 199, 0.5);
+        }
+
+        .rack-num {
+            width: 22px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--sage-500);
+        }
+
+        .rack-row.active .rack-num {
+            color: var(--white);
+        }
+
+        .rack-bar {
+            flex: 1;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--forest-800);
+            transition: all 0.25s ease;
+        }
+
+        .rack-row.active .rack-bar {
+            background: var(--sage-300);
+            box-shadow: 0 0 12px rgba(183, 228, 199, 0.7);
+        }
+
+        .rack-desc {
+            font-size: 0.72rem;
+            color: var(--sage-400);
+            text-align: right;
+            min-width: 115px;
+        }
+
+        .rack-row.active .rack-desc {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .sole-burner {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.25), rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.25));
+            border: 1px dashed rgba(251, 191, 36, 0.55);
+            color: #fde68a;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Conseils Gaz & Grilloir */
+        .tip-box {
+            display: flex;
+            gap: 12px;
+            padding: 14px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 10px;
+        }
+
+        .tip-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-gas {
+            background: var(--sage-100);
+            border: 1px solid var(--sage-300);
+        }
+
+        .tip-grill {
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+        }
+
+        .tip-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .tip-gas .tip-icon {
+            background: var(--forest-900);
+            color: var(--sage-200);
+        }
+
+        .tip-grill .tip-icon {
+            background: var(--amber-accent);
+            color: var(--white);
+        }
+
+        .tip-title {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 3px;
+        }
+
+        .tip-gas .tip-title { color: var(--forest-900); }
+        .tip-grill .tip-title { color: var(--amber-text); }
+
+        .tip-text {
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .tip-gas .tip-text { color: var(--forest-800); }
+        .tip-grill .tip-text { color: var(--amber-text); }
+
+        /* =========================================================
+           ACCORDÉON MÉMO SÉCURITÉ
+           ========================================================= */
+        .accordion-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .accordion-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: var(--forest-900);
+            font-size: 0.92rem;
+            font-weight: 800;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        .accordion-btn:hover {
+            background: var(--sage-50);
+        }
+
+        .chevron {
+            transition: transform 0.25s ease;
+        }
+
+        .accordion-btn.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 0 20px 20px;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .accordion-content.open {
+            display: block;
+        }
+
+        .memo-list {
+            list-style: none;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .memo-list li {
+            font-size: 0.84rem;
+            color: var(--forest-800);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .memo-list li::before {
+            content: "•";
+            color: var(--forest-600);
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+        }
+
+        /* =========================================================
+           NOTIFICATION TOAST (REMPLACE ALERT)
+           ========================================================= */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--forest-900);
+            color: var(--white);
+            padding: 14px 18px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(13, 34, 25, 0.4);
+            border: 1px solid var(--sage-400);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 100;
+            max-width: 92vw;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .toast.visible {
+            display: flex;
+        }
+
+        .toast-close {
+            background: var(--forest-700);
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. EN-TÊTE -->
+        <header class="header">
+            <div class="header-left">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d8f3dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Assistant Four Gaz Sauter</h1>
+                    <p>Modèles LC 900 · LC 800 · L6810</p>
+                </div>
+            </div>
+            <span class="badge-sole">🔥 Sole gaz uniquement (bas)</span>
+        </header>
+
+        <!-- 2. RECHERCHE INSTANTANÉE & SÉLECTION RAPIDE -->
+        <section class="card">
+            <div class="section-title">
+                <span class="dot"></span>
+                Quel plat souhaitez-vous cuire ?
+            </div>
+
+            <form id="search-form" class="search-row">
+                <div class="search-input-wrap">
+                    <input
+                        id="dish-search"
+                        class="search-input"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Ex : Poulet, Pizza, Gratin dauphinois, Cake, Meringues..."
+                    >
+                    <button id="clear-btn" type="button" class="clear-btn" aria-label="Effacer">×</button>
+                </div>
+                <button type="submit" class="search-btn">Régler</button>
+            </form>
+
+            <div id="search-feedback" class="feedback-msg"></div>
+
+            <div class="presets-wrap">
+                <div class="presets-label">Sélection rapide (Notice officielle Sauter)</div>
+                <div id="presets-grid" class="presets-grid"></div>
+            </div>
+        </section>
+
+        <!-- GRILLE PRINCIPALE -->
+        <main class="main-grid">
+            <!-- COLONNE GAUCHE : CADRAN & MINUTEUR -->
+            <div>
+                <!-- 3. CADRAN THERMOSTAT INTERACTIF -->
+                <section class="card dial-container">
+                    <div class="section-title" style="align-self: flex-start;">
+                        <span class="dot"></span>
+                        Manette du thermostat
+                    </div>
+
+                    <div class="dial-stage">
+                        <svg viewBox="0 0 220 220" class="dial-svg">
+                            <circle cx="110" cy="110" r="102" fill="#f4f8f5" stroke="#d8f3dc" stroke-width="4"/>
+                            <circle cx="110" cy="110" r="88" fill="#ffffff" stroke="#b7e4c7" stroke-width="1.5"/>
+                            <g font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="middle">
+                                <text data-dial="0" x="110" y="25" fill="#1b4332" class="dial-label">OFF</text>
+                                <text data-dial="grill" x="166" y="47" fill="#d97706" font-size="11" class="dial-label">GRILL</text>
+                                <text data-dial="8" x="55" y="47" fill="#1b4332" class="dial-label">8</text>
+                                <text data-dial="7" x="29" y="84" fill="#1b4332" class="dial-label">7</text>
+                                <text data-dial="6" x="25" y="126" fill="#1b4332" class="dial-label">6</text>
+                                <text data-dial="5" x="42" y="164" fill="#1b4332" class="dial-label">5</text>
+                                <text data-dial="4" x="78" y="189" fill="#1b4332" class="dial-label">4</text>
+                                <text data-dial="3" x="122" y="191" fill="#1b4332" class="dial-label">3</text>
+                                <text data-dial="2" x="161" y="174" fill="#1b4332" class="dial-label">2</text>
+                                <text data-dial="1" x="185" y="139" fill="#1b4332" class="dial-label">1</text>
+                            </g>
+                        </svg>
+
+                        <div id="dial-knob" class="dial-knob" style="transform: rotate(-158deg);">
+                            <div class="dial-pointer"></div>
+                        </div>
+
+                        <div class="dial-center-readout">
+                            <span id="dial-center-main" class="dial-center-main">Th. 4</span>
+                            <span id="dial-center-sub" class="dial-center-sub">190–210 °C</span>
+                        </div>
+                    </div>
+
+                    <p class="dial-hint">Touchez un chiffre du cadran ou « GRILL » pour tester manuellement.</p>
+                </section>
+
+                <!-- 5. MINUTEUR INTÉGRÉ -->
+                <section class="card">
+                    <div class="timer-top">
+                        <div class="section-title" style="margin-bottom: 0;">
+                            <span class="dot"></span>
+                            Minuteur
+                        </div>
+                        <div class="timer-input-group">
+                            <label for="timer-minutes">Durée :</label>
+                            <input id="timer-minutes" class="timer-input" type="number" min="1" max="300" value="45">
+                            <span>min</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-screen">
+                        <span id="timer-display" class="timer-digits">45:00</span>
+                        <span id="timer-status" class="timer-status">Prêt</span>
+                    </div>
+
+                    <div class="timer-actions">
+                        <button id="timer-start-btn" type="button" class="btn-primary">Démarrer</button>
+                        <button id="timer-reset-btn" type="button" class="btn-secondary">Réinitialiser</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COLONNE DROITE : RÉCAPITULATIF, GRADINS & MÉMO -->
+            <div>
+                <!-- 4. CARTE RÉCAPITULATIVE + 3. VISUALISEUR 4 GRADINS -->
+                <section class="card">
+                    <span id="result-badge" class="result-badge">Réglage recommandé</span>
+                    <h2 id="dish-title" class="dish-title">Choisissez ou tapez un plat</h2>
+                    <p id="dish-note" class="dish-note">
+                        Saisissez le nom d'un plat (ex : poulet, pizza, cake, lasagnes, gratin dauphinois) ou cliquez sur un bouton ci-dessus pour obtenir le réglage exact de votre four Sauter.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Thermostat</div>
+                            <div id="res-thermostat" class="stat-value">Th. 4</div>
+                            <div id="res-temp" class="stat-sub">190–210 °C</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Hauteur (du bas)</div>
+                            <div id="res-rack" class="stat-value">2e gradin</div>
+                            <div id="res-rack-label" class="stat-sub">Basse / Moyenne</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Préchauffage</div>
+                            <div id="res-preheat" class="stat-value" style="font-size: 1.05rem;">10–15 min</div>
+                            <div id="res-preheat-th" class="stat-sub">sur Th. 8 (MAX)</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">
+                        <span class="dot"></span>
+                        Position de la grille (4 gradins)
+                    </div>
+
+                    <div class="oven-cavity" id="rack-visualizer">
+                        <div class="rack-row" data-rack="4">
+                            <span class="rack-num">4</span>
+                            <div class="rack-bar"></div>
+                            <span class="rack-desc">Haute (Pizza / Grill)</span>
+                        </div>
+                        <div class="rack-row" data-rack="3">
+                            <span class="rack-num">3</span>
+                            <div class="rack-bar"></div>
+                            <span class="rack-desc">Mi-haute / Rôtis</span>
+                        </div>
+                        <div class="rack-row" data-rack="2">
+                            <span class="rack-num">2</span>
+                            <div class="rack-bar"></div>
+                            <span class="rack-desc">Pâtisserie / Poisson</span>
+                        </div>
+                        <div class="rack-row" data-rack="1">
+                            <span class="rack-num">1</span>
+                            <div class="rack-bar"></div>
+                            <span class="rack-desc">Basse / Lèchefrite</span>
+                        </div>
+                        <div class="sole-burner">
+                            🔥 Brûleur de sole (chaleur uniquement par le bas)
+                        </div>
+                    </div>
+
+                    <div class="tip-box tip-gas">
+                        <div class="tip-icon" aria-hidden="true">ℹ️</div>
+                        <div>
+                            <div class="tip-title">Conseil cuisson four gaz</div>
+                            <div id="res-gas-advice" class="tip-text">
+                                La chaleur arrivant uniquement par le bas, placez les pâtisseries et poissons au 2e gradin (3e pour les rôtis) et tournez le plat à mi-cuisson pour une coloration homogène.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-box tip-grill">
+                        <div class="tip-icon" aria-hidden="true">☀️</div>
+                        <div>
+                            <div class="tip-title">Astuce Grilloir</div>
+                            <div id="res-grill-tip" class="tip-text">
+                                Pour dorer ou gratiner le dessus en fin de cuisson : passez sur GRILL (sens horaire), insérez le déflecteur et laissez la porte entrouverte.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. ACCORDÉON MÉMO ALLUMAGE & SÉCURITÉ -->
+                <section class="card accordion-card">
+                    <button id="memo-toggle" type="button" class="accordion-btn" aria-expanded="false">
+                        <span>🛡️ Mémo allumage &amp; sécurité Sauter</span>
+                        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div id="memo-content" class="accordion-content">
+                        <ul class="memo-list">
+                            <li><strong>Allumage four gaz :</strong> ouvrez <strong>impérativement la porte</strong>, tournez la manette en sens anti-horaire sur <strong>Th. 8 / MAX</strong>, approchez une flamme (ou appuyez sur l'allumage électrique).</li>
+                            <li><strong>Thermocouple de sécurité :</strong> maintenez la manette appuyée environ <strong>10 secondes</strong> après l'allumage de la flamme avant de relâcher.</li>
+                            <li><strong>En cas d'échec ou d'extinction :</strong> ramenez la manette sur <strong>OFF (fermé)</strong> et attendez au moins <strong>1 minute</strong> avant de réessayer.</li>
+                            <li><strong>Rallumage à chaud :</strong> repassez toujours par la position <strong>Th. 8 / MAX</strong> pour allumer le brûleur avant de redescendre au thermostat choisi.</li>
+                            <li><strong>Mode Four :</strong> ne laissez <strong>jamais</strong> la porte entrouverte quand le four est chaud (risque d'abîmer les manettes).</li>
+                            <li><strong>Mode Grilloir :</strong> porte ouverte à l'allumage, tournez en <strong>sens horaire</strong> sur GRILL, insérez le <strong>déflecteur</strong> dans les fentes supérieures frontales et laissez la <strong>porte entrouverte</strong> pendant toute la cuisson.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- NOTIFICATION FIN DE MINUTEUR -->
+    <div id="toast" class="toast" role="alert">
+        <span id="toast-msg">Cuisson terminée ! Pensez à éteindre le four.</span>
+        <button id="toast-close" type="button" class="toast-close">OK</button>
+    </div>
+
+    <script>
+        /* =========================================================
+           DONNÉES OFFICIELLES SAUTER (LC 900 / LC 800 / L6810)
+           ========================================================= */
+        const DIAL_ANGLES = {
+            '0': 0,
+            'grill': 42,
+            '1': 118,
+            '2': 148,
+            '3': 176,
+            '4': -158,
+            '5': -128,
+            '6': -98,
+            '7': -68,
+            '8': -38
+        };
+
+        const THERMOSTAT_TEMPS = {
+            '0': 'Éteint',
+            'grill': 'Grilloir (haut)',
+            '1': '150–160 °C',
+            '2': '170 °C',
+            '3': '190–210 °C',
+            '4': '190–210 °C',
+            '5': '225–240 °C',
+            '6': '225–240 °C',
+            '7': '250 °C',
+            '8': '260–270 °C'
+        };
+
+        const RACK_LABELS = {
+            1: 'Position basse (Lèchefrite)',
+            2: 'Basse / Moyenne (Pâtisserie, Poisson)',
+            3: 'Mi-haute (Rôtis, Volailles)',
+            4: 'Haute (Pizza, Gratins, Grilloir)'
+        };
+
+        const DISHES = [
+            {
+                id: 'patisseries',
+                label: 'Pâtisseries / Meringues',
+                th: '1',
+                rack: 2,
+                preheatDuration: '5 min (meringues) / 10–15 min',
+                preheatTh: 'Th. 1 (meringues) / Th. 8',
+                duration: 40,
+                keywords: ['patisserie', 'patisseries', 'meringue', 'meringues', 'gateau', 'gateaux', 'biscuit', 'biscuits', 'madeleine', 'genoise', 'macaron', 'macarons', 'cookie', 'cookies', 'muffin', 'muffins', 'brioche', 'chouquette', 'chouquettes'],
+                note: 'Notice Sauter : Pâtisseries, meringues, gâteaux, biscuits — Th. 1 (150–160 °C), 2e gradin. Préchauffage spécial meringues : 5 min à Th. 1.',
+                gasAdvice: 'Chaleur douce par la sole au 2e gradin. L\'humidité naturelle du gaz évite que les gâteaux ne sèchent.',
+                grillTip: 'Ne pas utiliser le grilloir pour ces cuissons douces.'
+            },
+            {
+                id: 'sables',
+                label: 'Sablés / Flan',
+                th: '2',
+                rack: 2,
+                preheatDuration: '10 min',
+                preheatTh: 'Th. 3 (sablés) / Th. 8 (flan)',
+                duration: 45,
+                keywords: ['sable', 'sables', 'flan', 'flans', 'flan patissier', 'clafoutis', 'far breton', 'palet breton', 'shortbread', 'creme caramel'],
+                note: 'Notice Sauter : Sablés, flan — Th. 2 (170 °C), 2e gradin. Préchauffage spécial sablés : 10 min à Th. 3.',
+                gasAdvice: 'Surveillez la coloration du dessous à partir de 35 min et tournez la plaque à mi-cuisson.',
+                grillTip: 'Pas de grilloir nécessaire.'
+            },
+            {
+                id: 'souffle',
+                label: 'Soufflé',
+                th: '3',
+                rack: 2,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 35,
+                keywords: ['souffle', 'souffles', 'souffle au fromage', 'souffle au chocolat'],
+                note: 'Notice Sauter : Soufflé — Th. 3–4 (190–210 °C), 2e gradin.',
+                gasAdvice: 'N\'ouvrez surtout pas la porte du four pendant la cuisson pour ne pas faire retomber le soufflé.',
+                grillTip: 'Pas de grilloir nécessaire.'
+            },
+            {
+                id: 'cake',
+                label: 'Cake',
+                th: '4',
+                rack: 2,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 65,
+                keywords: ['cake', 'cakes', 'cake sale', 'cake sucre', 'quatre quarts', 'marbre', 'banana bread', 'brownie', 'fondant', 'moelleux', 'pain d epices'],
+                note: 'Notice Sauter : Cake — Th. 3–4 (190–210 °C), 2e gradin.',
+                gasAdvice: 'La chaleur venant du bas, si le fond colore trop vite en fin de cuisson, montez le moule au 3e gradin.',
+                grillTip: 'Pas de grilloir nécessaire.'
+            },
+            {
+                id: 'volailles',
+                label: 'Volailles / Quiche',
+                th: '5',
+                rack: 3,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 30,
+                keywords: ['volaille', 'volailles', 'quiche', 'quiches', 'quiche lorraine', 'tarte salee', 'tourte', 'flamiche', 'dinde', 'canard', 'magret', 'pintade', 'filet de poulet'],
+                note: 'Notice Sauter : Volailles, quiche — Th. 5–6 (225–240 °C), 3e gradin (mi-haute).',
+                gasAdvice: 'Pour une quiche, vous pouvez démarrer au 2e gradin pour bien cuire la pâte puis monter au 3e.',
+                grillTip: '2 à 3 min au grilloir (porte entrouverte + déflecteur) si vous voulez dorer le dessus.'
+            },
+            {
+                id: 'poulet',
+                label: 'Poulet / Veau / Rôti',
+                th: '6',
+                rack: 3,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 80,
+                keywords: ['poulet', 'poulet roti', 'veau', 'roti de veau', 'roti', 'rotis', 'roti de boeuf', 'boeuf', 'rosbif', 'chapon', 'poularde'],
+                note: 'Notice Sauter : Poulet, veau — Th. 5–6 (225–240 °C), 3e gradin (mi-haute).',
+                gasAdvice: 'L\'air humide du four gaz garde la viande juteuse. Arrosez régulièrement et tournez le plat à mi-cuisson.',
+                grillTip: 'Terminez 3 à 5 min au grilloir (porte entrouverte + déflecteur) pour une peau bien croustillante.'
+            },
+            {
+                id: 'agneau',
+                label: 'Agneau / Porc / Tarte',
+                th: '7',
+                rack: 3,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 60,
+                keywords: ['agneau', 'gigot', 'porc', 'roti de porc', 'filet mignon', 'echine', 'tarte', 'tartes', 'tarte aux pommes', 'tarte aux fruits', 'tarte tatin', 'crumble', 'feuillete', 'feuilletes'],
+                note: 'Notice Sauter : Agneau, porc, tarte — Th. 7 (250 °C), 3e gradin (mi-haute).',
+                gasAdvice: '3e gradin pour les rôtis d\'agneau/porc. Pour une tarte sucrée, placez-la au 2e gradin si besoin.',
+                grillTip: 'Utilisez le grilloir brièvement en fin de cuisson uniquement si vous souhaitez caraméliser le dessus.'
+            },
+            {
+                id: 'lasagnes',
+                label: 'Poissons / Lasagnes',
+                th: '7',
+                rack: 2,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 90,
+                keywords: ['poisson', 'poissons', 'lasagne', 'lasagnes', 'saumon', 'cabillaud', 'dorade', 'bar', 'truite', 'colin', 'brandade', 'moussaka', 'hachis parmentier'],
+                note: 'Notice Sauter : Poissons, lasagnes — Th. 7 (250 °C), 2e gradin.',
+                gasAdvice: '2e gradin recommandé par Sauter pour les poissons. Tournez le plat de lasagnes à mi-cuisson.',
+                grillTip: 'Pour gratiner les lasagnes : 3 à 5 min au grilloir (porte entrouverte + déflecteur) en fin de cuisson.'
+            },
+            {
+                id: 'pizza',
+                label: 'Pizza / Gratins / Pain',
+                th: '8',
+                rack: 4,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 30,
+                keywords: ['pizza', 'pizzas', 'gratin', 'gratins', 'gratin dauphinois', 'gratin de pates', 'gratin de courgettes', 'pain', 'baguette', 'focaccia', 'tartiflette', 'flammekueche', 'croque monsieur', 'legumes rotis', 'pommes de terre'],
+                note: 'Notice Sauter : Pizza, gratins, pain — Th. 8 (260–270 °C), position haute (4e gradin).',
+                gasAdvice: 'Position haute idéale pour saisir la pâte à pizza ou la croûte du pain sans brûler le dessous.',
+                grillTip: 'Passez 2 à 4 min au grilloir (porte entrouverte + déflecteur) pour bien gratiner le fromage.'
+            },
+            {
+                id: 'grillades',
+                label: 'Grillades (Grilloir)',
+                th: 'grill',
+                rack: 4,
+                preheatDuration: '3–5 min',
+                preheatTh: 'sur GRILL (porte entrouverte)',
+                duration: 15,
+                keywords: ['grill', 'grilloir', 'grillade', 'grillades', 'entrecote', 'cote de porc', 'brochette', 'brochettes', 'saucisse', 'merguez', 'gratiner'],
+                note: 'Notice Sauter : Grilloir gaz — Manette en sens horaire sur GRILL, grille au plus près sans toucher le brûleur, lèchefrite dessous.',
+                gasAdvice: 'Coupez les viandes épaisses (3 cm min, sauf entrecôtes minute et porc). Retournez à mi-cuisson et salez APRÈS cuisson.',
+                grillTip: 'OBLIGATOIRE : insérez le déflecteur dans les fentes supérieures et laissez la porte du four entrouverte.'
+            }
+        ];
+
+        /* =========================================================
+           ÉLÉMENTS DOM
+           ========================================================= */
+        const searchForm = document.getElementById('search-form');
+        const dishSearch = document.getElementById('dish-search');
+        const clearBtn = document.getElementById('clear-btn');
+        const searchFeedback = document.getElementById('search-feedback');
+        const presetsGrid = document.getElementById('presets-grid');
+
+        const dialKnob = document.getElementById('dial-knob');
+        const dialCenterMain = document.getElementById('dial-center-main');
+        const dialCenterSub = document.getElementById('dial-center-sub');
+
+        const resultBadge = document.getElementById('result-badge');
+        const dishTitle = document.getElementById('dish-title');
+        const dishNote = document.getElementById('dish-note');
+        const resThermostat = document.getElementById('res-thermostat');
+        const resTemp = document.getElementById('res-temp');
+        const resRack = document.getElementById('res-rack');
+        const resRackLabel = document.getElementById('res-rack-label');
+        const resPreheat = document.getElementById('res-preheat');
+        const resPreheatTh = document.getElementById('res-preheat-th');
+        const resGasAdvice = document.getElementById('res-gas-advice');
+        const resGrillTip = document.getElementById('res-grill-tip');
+
+        const timerMinutesInput = document.getElementById('timer-minutes');
+        const timerDisplay = document.getElementById('timer-display');
+        const timerStatus = document.getElementById('timer-status');
+        const timerStartBtn = document.getElementById('timer-start-btn');
+        const timerResetBtn = document.getElementById('timer-reset-btn');
+
+        const memoToggle = document.getElementById('memo-toggle');
+        const memoContent = document.getElementById('memo-content');
+
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const toastClose = document.getElementById('toast-close');
+
+        let timerInterval = null;
+        let remainingSeconds = 45 * 60;
+
+        /* =========================================================
+           FONCTIONS UI : CADRAN, GRADINS, AFFICHAGE
+           ========================================================= */
+        function rotateDial(pos) {
+            const key = String(pos).toLowerCase();
+            const angle = DIAL_ANGLES[key] !== undefined ? DIAL_ANGLES[key] : -158;
+            dialKnob.style.transform = `rotate(${angle}deg)`;
+
+            if (key === '0') {
+                dialCenterMain.textContent = 'OFF';
+                dialCenterSub.textContent = 'Éteint';
+            } else if (key === 'grill') {
+                dialCenterMain.textContent = 'GRILL';
+                dialCenterSub.textContent = 'Grilloir haut';
+            } else {
+                dialCenterMain.textContent = `Th. ${key}`;
+                dialCenterSub.textContent = THERMOSTAT_TEMPS[key] || '';
+            }
+        }
+
+        function updateRackVisualizer(rackNum) {
+            const rows = document.querySelectorAll('.rack-row');
+            rows.forEach(row => {
+                const num = parseInt(row.getAttribute('data-rack'), 10);
+                row.classList.toggle('active', num === rackNum);
+            });
+        }
+
+        function setActiveChip(dishId) {
+            document.querySelectorAll('.preset-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.id === dishId);
+            });
+        }
+
+        function applyDish(dish, customTitle, badgeText) {
+            resultBadge.textContent = badgeText || 'Notice officielle Sauter';
+            dishTitle.textContent = customTitle || dish.label;
+            dishNote.textContent = dish.note;
+
+            const isGrill = dish.th === 'grill';
+            resThermostat.textContent = isGrill ? 'GRILL' : `Th. ${dish.th}`;
+            resTemp.textContent = THERMOSTAT_TEMPS[dish.th] || '';
+
+            resRack.textContent = `${dish.rack}e gradin`;
+            resRackLabel.textContent = RACK_LABELS[dish.rack] || '';
+
+            resPreheat.textContent = dish.preheatDuration;
+            resPreheatTh.textContent = dish.preheatTh;
+
+            resGasAdvice.textContent = dish.gasAdvice;
+            resGrillTip.textContent = dish.grillTip;
+
+            rotateDial(dish.th);
+            updateRackVisualizer(dish.rack);
+            setActiveChip(dish.id);
+
+            // Mise à jour du minuteur (si non en cours)
+            stopTimer();
+            timerMinutesInput.value = dish.duration;
+            remainingSeconds = dish.duration * 60;
+            timerDisplay.textContent = formatTime(remainingSeconds);
+            timerStatus.textContent = 'Prêt';
+            timerStatus.className = 'timer-status';
+        }
+
+        /* =========================================================
+           INITIALISATION DES BOUTONS RAPIDES & CADRAN CLIQUABLE
+           ========================================================= */
+        DISHES.forEach(dish => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'preset-chip';
+            btn.dataset.id = dish.id;
+            btn.textContent = dish.label;
+            btn.addEventListener('click', () => {
+                dishSearch.value = dish.label;
+                clearBtn.classList.add('visible');
+                searchFeedback.classList.remove('visible');
+                applyDish(dish, dish.label, 'Notice officielle Sauter');
+            });
+            presetsGrid.appendChild(btn);
+        });
+
+        document.querySelectorAll('.dial-label').forEach(el => {
+            el.addEventListener('click', () => {
+                const pos = el.getAttribute('data-dial');
+                rotateDial(pos);
+                resThermostat.textContent = pos === '0' ? 'OFF' : (pos === 'grill' ? 'GRILL' : `Th. ${pos}`);
+                resTemp.textContent = THERMOSTAT_TEMPS[pos] || '';
+                if (pos === 'grill') {
+                    updateRackVisualizer(4);
+                    resRack.textContent = '4e gradin';
+                    resRackLabel.textContent = RACK_LABELS[4];
+                }
+            });
+        });
+
+        /* =========================================================
+           RECHERCHE LOCALE INSTANTANÉE
+           ========================================================= */
+        function normalize(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/['’-]/g, ' ')
+                .trim();
+        }
+
+        function findDish(rawQuery) {
+            const q = normalize(rawQuery);
+            if (!q) return null;
+
+            let best = null;
+            let bestScore = 0;
+
+            for (const dish of DISHES) {
+                const labelNorm = normalize(dish.label);
+                if (labelNorm === q) return { dish, exact: true };
+                if (labelNorm.includes(q) && 80 > bestScore) {
+                    bestScore = 80;
+                    best = { dish, exact: true };
+                }
+
+                for (const kw of dish.keywords) {
+                    const kwNorm = normalize(kw);
+                    if (q === kwNorm) {
+                        return { dish, exact: true };
+                    }
+                    if (q.includes(kwNorm) && (60 + kwNorm.length) > bestScore) {
+                        bestScore = 60 + kwNorm.length;
+                        best = { dish, exact: false };
+                    } else if (kwNorm.includes(q) && q.length >= 3 && 45 > bestScore) {
+                        bestScore = 45;
+                        best = { dish, exact: false };
+                    }
+                }
+            }
+            return best;
+        }
+
+        function runSearch(rawQuery, showNotFound) {
+            const trimmed = rawQuery.trim();
+            if (!trimmed) {
+                clearBtn.classList.remove('visible');
+                searchFeedback.classList.remove('visible');
+                return;
+            }
+            clearBtn.classList.add('visible');
+
+            const match = findDish(trimmed);
+            if (match) {
+                searchFeedback.classList.remove('visible');
+                const title = match.exact
+                    ? match.dish.label
+                    : `${trimmed.charAt(0).toUpperCase() + trimmed.slice(1)} → ${match.dish.label}`;
+                const badge = match.exact ? 'Notice officielle Sauter' : 'Équivalent four gaz Sauter';
+                applyDish(match.dish, title, badge);
+            } else if (showNotFound) {
+                searchFeedback.textContent = `Aucun plat trouvé pour « ${trimmed} ». Essayez un mot simple (poulet, rôti, pizza, gratin, cake, tarte, poisson, lasagnes) ou cliquez sur un bouton ci-dessous.`;
+                searchFeedback.classList.add('visible');
+            }
+        }
+
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            runSearch(dishSearch.value, true);
+        });
+
+        dishSearch.addEventListener('input', () => {
+            runSearch(dishSearch.value, false);
+        });
+
+        clearBtn.addEventListener('click', () => {
+            dishSearch.value = '';
+            clearBtn.classList.remove('visible');
+            searchFeedback.classList.remove('visible');
+            dishSearch.focus();
+        });
+
+        /* =========================================================
+           MINUTEUR & BIP WEB AUDIO API
+           ========================================================= */
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function playBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                [0, 0.35, 0.7].forEach(offset => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(780, ctx.currentTime + offset);
+                    gain.gain.setValueAtTime(0.22, ctx.currentTime + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.28);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + offset);
+                    osc.stop(ctx.currentTime + offset + 0.3);
+                });
+            } catch (_) {}
+        }
+
+        function showToast(message) {
+            toastMsg.textContent = message;
+            toast.classList.add('visible');
+            playBeep();
+        }
+
+        toastClose.addEventListener('click', () => toast.classList.remove('visible'));
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerStartBtn.textContent = 'Démarrer';
+        }
+
+        timerMinutesInput.addEventListener('change', () => {
+            const m = Math.max(1, parseInt(timerMinutesInput.value, 10) || 1);
+            timerMinutesInput.value = m;
+            if (!timerInterval) {
+                remainingSeconds = m * 60;
+                timerDisplay.textContent = formatTime(remainingSeconds);
+                timerStatus.textContent = 'Prêt';
+                timerStatus.className = 'timer-status';
+            }
+        });
+
+        timerStartBtn.addEventListener('click', () => {
+            if (timerInterval) {
+                stopTimer();
+                timerStartBtn.textContent = 'Reprendre';
+                timerStatus.textContent = 'En pause';
+                timerStatus.className = 'timer-status paused';
+                return;
+            }
+
+            if (remainingSeconds <= 0) {
+                remainingSeconds = (parseInt(timerMinutesInput.value, 10) || 30) * 60;
+            }
+
+            timerStartBtn.textContent = 'Pause';
+            timerStatus.textContent = 'En cours';
+            timerStatus.className = 'timer-status running';
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                timerDisplay.textContent = formatTime(Math.max(0, remainingSeconds));
+                if (remainingSeconds <= 0) {
+                    stopTimer();
+                    timerStatus.textContent = 'Terminé';
+                    timerStatus.className = 'timer-status done';
+                    showToast('Cuisson terminée ! Pensez à éteindre le four.');
+                }
+            }, 1000);
+        });
+
+        timerResetBtn.addEventListener('click', () => {
+            stopTimer();
+            const m = Math.max(1, parseInt(timerMinutesInput.value, 10) || 30);
+            remainingSeconds = m * 60;
+            timerDisplay.textContent = formatTime(remainingSeconds);
+            timerStatus.textContent = 'Prêt';
+            timerStatus.className = 'timer-status';
+        });
+
+        /* =========================================================
+           ACCORDÉON MÉMO
+           ========================================================= */
+        memoToggle.addEventListener('click', () => {
+            const isOpen = memoContent.classList.toggle('open');
+            memoToggle.classList.toggle('open', isOpen);
+            memoToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        /* =========================================================
+           INITIALISATION PAR DÉFAUT
+           ========================================================= */
+        rotateDial('4');
+        updateRackVisualizer(2);
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

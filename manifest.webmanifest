@@ -1,0 +1,15 @@
+{
+  "name": "Assistant Four Gaz Sauter",
+  "short_name": "Four Sauter",
+  "description": "Réglages thermostat, gradins et minuteur pour four gaz Sauter LC 900 / LC 800 / L6810.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#1b4332",
+  "lang": "fr",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
