@@ -9,7 +9,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <title>Assistant Four Gaz Sauter (LC 900 / LC 800 / L6810)</title>
+    <title>Assistant Four Gaz Sauter (LC 900 / LC 800 / LC810)</title>
     <style>
         /* =========================================================
            VARIABLES & THÈME VERT FORÊT / SAUGE (MOBILE-FIRST)
@@ -843,7 +843,7 @@
                 </div>
                 <div>
                     <h1>Assistant Four Gaz Sauter</h1>
-                    <p>Modèles LC 900 · LC 800 · L6810</p>
+                    <p>Modèles LC 900 · LC 800 · LC810</p>
                 </div>
             </div>
             <span class="badge-sole">🔥 Sole gaz uniquement (bas)</span>
@@ -1042,6 +1042,10 @@
                             <li><strong>Rallumage à chaud :</strong> repassez toujours par la position <strong>Th. 8 / MAX</strong> pour allumer le brûleur avant de redescendre au thermostat choisi.</li>
                             <li><strong>Mode Four :</strong> ne laissez <strong>jamais</strong> la porte entrouverte quand le four est chaud (risque d'abîmer les manettes).</li>
                             <li><strong>Mode Grilloir :</strong> porte ouverte à l'allumage, tournez en <strong>sens horaire</strong> sur GRILL, insérez le <strong>déflecteur</strong> dans les fentes supérieures frontales et laissez la <strong>porte entrouverte</strong> pendant toute la cuisson.</li>
+                            <li><strong>Après chaque usage :</strong> fermez le robinet d'arrivée de gaz situé en amont de l'appareil.</li>
+                            <li><strong>Tuyau caoutchouc :</strong> contrôlez-le régulièrement, remplacez-le au moindre défaut (jamais de réparation), respectez sa date limite et sa longueur maximale de 70 cm.</li>
+                            <li><strong>Aération :</strong> la cuisson au gaz dégage chaleur et humidité, assurez une bonne aération de la pièce.</li>
+                            <li><strong>Fuite suspectée :</strong> ne cherchez jamais une fuite avec une flamme, vérifiez avec de l'eau savonneuse.</li>
                         </ul>
                     </div>
                 </section>
@@ -1094,29 +1098,42 @@
 
         const DISHES = [
             {
-                id: 'patisseries',
-                label: 'Pâtisseries / Meringues',
+                id: 'meringues',
+                label: 'Meringues',
                 th: '1',
                 rack: 2,
-                preheatDuration: '5 min (meringues) / 10–15 min',
-                preheatTh: 'Th. 1 (meringues) / Th. 8',
+                preheatDuration: '5 min (meringues)',
+                preheatTh: 'Th. 1 (meringues)',
                 duration: 40,
-                keywords: ['patisserie', 'patisseries', 'meringue', 'meringues', 'gateau', 'gateaux', 'biscuit', 'biscuits', 'madeleine', 'genoise', 'macaron', 'macarons', 'cookie', 'cookies', 'muffin', 'muffins', 'brioche', 'chouquette', 'chouquettes'],
-                note: 'Notice Sauter : Pâtisseries, meringues, gâteaux, biscuits — Th. 1 (150–160 °C), 2e gradin. Préchauffage spécial meringues : 5 min à Th. 1.',
-                gasAdvice: 'Chaleur douce par la sole au 2e gradin. L\'humidité naturelle du gaz évite que les gâteaux ne sèchent.',
+                keywords: ['meringue', 'meringues'],
+                note: 'Notice Sauter : Meringues — Th. 1 (150–160 °C), 2e gradin, 40 min. Préchauffage spécial : 5 min à Th. 1.',
+                gasAdvice: 'Chaleur douce par la sole au 2e gradin. Ne préchauffez que 5 minutes à Th. 1.',
+                grillTip: 'Ne pas utiliser le grilloir pour ces cuissons douces.'
+            },
+            {
+                id: 'gateaux',
+                label: 'Gâteaux / Biscuits',
+                th: '2',
+                rack: 2,
+                preheatDuration: '10–15 min',
+                preheatTh: 'sur Th. 8 (MAX)',
+                duration: 45,
+                keywords: ['patisserie', 'patisseries', 'gateau', 'gateaux', 'biscuit', 'biscuits', 'madeleine', 'genoise', 'macaron', 'macarons', 'cookie', 'cookies', 'muffin', 'muffins', 'brioche', 'chouquette', 'chouquettes'],
+                note: 'Notice Sauter : Gâteaux, biscuits — Th. 2 (170 °C), 2e gradin, 45 min.',
+                gasAdvice: 'Chaleur douce par la sole au 2e gradin. Tournez le plat à mi-cuisson pour une coloration homogène.',
                 grillTip: 'Ne pas utiliser le grilloir pour ces cuissons douces.'
             },
             {
                 id: 'sables',
                 label: 'Sablés / Flan',
-                th: '2',
+                th: '3',
                 rack: 2,
                 preheatDuration: '10 min',
                 preheatTh: 'Th. 3 (sablés) / Th. 8 (flan)',
-                duration: 45,
+                duration: 35,
                 keywords: ['sable', 'sables', 'flan', 'flans', 'flan patissier', 'clafoutis', 'far breton', 'palet breton', 'shortbread', 'creme caramel'],
-                note: 'Notice Sauter : Sablés, flan — Th. 2 (170 °C), 2e gradin. Préchauffage spécial sablés : 10 min à Th. 3.',
-                gasAdvice: 'Surveillez la coloration du dessous à partir de 35 min et tournez la plaque à mi-cuisson.',
+                note: 'Notice Sauter : Sablés, flan — Th. 3 (190–210 °C), 2e gradin, 35 min. Préchauffage spécial sablés : 10 min à Th. 3.',
+                gasAdvice: 'Surveillez la coloration du dessous en fin de cuisson et tournez la plaque à mi-cuisson.',
                 grillTip: 'Pas de grilloir nécessaire.'
             },
             {
@@ -1126,9 +1143,9 @@
                 rack: 2,
                 preheatDuration: '10–15 min',
                 preheatTh: 'sur Th. 8 (MAX)',
-                duration: 35,
+                duration: 65,
                 keywords: ['souffle', 'souffles', 'souffle au fromage', 'souffle au chocolat'],
-                note: 'Notice Sauter : Soufflé — Th. 3–4 (190–210 °C), 2e gradin.',
+                note: 'Notice Sauter : Soufflé, cake — Th. 3–4 (190–210 °C), 2e gradin, 65 min.',
                 gasAdvice: 'N\'ouvrez surtout pas la porte du four pendant la cuisson pour ne pas faire retomber le soufflé.',
                 grillTip: 'Pas de grilloir nécessaire.'
             },
@@ -1141,7 +1158,7 @@
                 preheatTh: 'sur Th. 8 (MAX)',
                 duration: 65,
                 keywords: ['cake', 'cakes', 'cake sale', 'cake sucre', 'quatre quarts', 'marbre', 'banana bread', 'brownie', 'fondant', 'moelleux', 'pain d epices'],
-                note: 'Notice Sauter : Cake — Th. 3–4 (190–210 °C), 2e gradin.',
+                note: 'Notice Sauter : Cake — Th. 3–4 (190–210 °C), 2e gradin, 65 min.',
                 gasAdvice: 'La chaleur venant du bas, si le fond colore trop vite en fin de cuisson, montez le moule au 3e gradin.',
                 grillTip: 'Pas de grilloir nécessaire.'
             },
@@ -1154,7 +1171,7 @@
                 preheatTh: 'sur Th. 8 (MAX)',
                 duration: 30,
                 keywords: ['volaille', 'volailles', 'quiche', 'quiches', 'quiche lorraine', 'tarte salee', 'tourte', 'flamiche', 'dinde', 'canard', 'magret', 'pintade', 'filet de poulet'],
-                note: 'Notice Sauter : Volailles, quiche — Th. 5–6 (225–240 °C), 3e gradin (mi-haute).',
+                note: 'Notice Sauter : Volailles, quiche — Th. 5–6 (225–240 °C), 3e gradin (mi-haute), 30 min.',
                 gasAdvice: 'Pour une quiche, vous pouvez démarrer au 2e gradin pour bien cuire la pâte puis monter au 3e.',
                 grillTip: '2 à 3 min au grilloir (porte entrouverte + déflecteur) si vous voulez dorer le dessus.'
             },
@@ -1167,8 +1184,8 @@
                 preheatTh: 'sur Th. 8 (MAX)',
                 duration: 80,
                 keywords: ['poulet', 'poulet roti', 'veau', 'roti de veau', 'roti', 'rotis', 'roti de boeuf', 'boeuf', 'rosbif', 'chapon', 'poularde'],
-                note: 'Notice Sauter : Poulet, veau — Th. 5–6 (225–240 °C), 3e gradin (mi-haute).',
-                gasAdvice: 'L\'air humide du four gaz garde la viande juteuse. Arrosez régulièrement et tournez le plat à mi-cuisson.',
+                note: 'Notice Sauter : Poulet, veau — Th. 5–6 (225–240 °C), 3e gradin (mi-haute), 80 min.',
+                gasAdvice: 'Tournez le plat à mi-cuisson pour une cuisson homogène.',
                 grillTip: 'Terminez 3 à 5 min au grilloir (porte entrouverte + déflecteur) pour une peau bien croustillante.'
             },
             {
@@ -1180,7 +1197,7 @@
                 preheatTh: 'sur Th. 8 (MAX)',
                 duration: 60,
                 keywords: ['agneau', 'gigot', 'porc', 'roti de porc', 'filet mignon', 'echine', 'tarte', 'tartes', 'tarte aux pommes', 'tarte aux fruits', 'tarte tatin', 'crumble', 'feuillete', 'feuilletes'],
-                note: 'Notice Sauter : Agneau, porc, tarte — Th. 7 (250 °C), 3e gradin (mi-haute).',
+                note: 'Notice Sauter : Agneau, porc, tarte — Th. 7 (250 °C), 3e gradin (mi-haute), 60 min.',
                 gasAdvice: '3e gradin pour les rôtis d\'agneau/porc. Pour une tarte sucrée, placez-la au 2e gradin si besoin.',
                 grillTip: 'Utilisez le grilloir brièvement en fin de cuisson uniquement si vous souhaitez caraméliser le dessus.'
             },
@@ -1193,7 +1210,7 @@
                 preheatTh: 'sur Th. 8 (MAX)',
                 duration: 90,
                 keywords: ['poisson', 'poissons', 'lasagne', 'lasagnes', 'saumon', 'cabillaud', 'dorade', 'bar', 'truite', 'colin', 'brandade', 'moussaka', 'hachis parmentier'],
-                note: 'Notice Sauter : Poissons, lasagnes — Th. 7 (250 °C), 2e gradin.',
+                note: 'Notice Sauter : Poissons, lasagnes — Th. 7 (250 °C), 2e gradin, 90 min.',
                 gasAdvice: '2e gradin recommandé par Sauter pour les poissons. Tournez le plat de lasagnes à mi-cuisson.',
                 grillTip: 'Pour gratiner les lasagnes : 3 à 5 min au grilloir (porte entrouverte + déflecteur) en fin de cuisson.'
             },
@@ -1206,7 +1223,7 @@
                 preheatTh: 'sur Th. 8 (MAX)',
                 duration: 30,
                 keywords: ['pizza', 'pizzas', 'gratin', 'gratins', 'gratin dauphinois', 'gratin de pates', 'gratin de courgettes', 'pain', 'baguette', 'focaccia', 'tartiflette', 'flammekueche', 'croque monsieur', 'legumes rotis', 'pommes de terre'],
-                note: 'Notice Sauter : Pizza, gratins, pain — Th. 8 (260–270 °C), position haute (4e gradin).',
+                note: 'Notice Sauter : Pizza, gratins — Th. 8 (260–270 °C), position haute (4e gradin), 30 min.',
                 gasAdvice: 'Position haute idéale pour saisir la pâte à pizza ou la croûte du pain sans brûler le dessous.',
                 grillTip: 'Passez 2 à 4 min au grilloir (porte entrouverte + déflecteur) pour bien gratiner le fromage.'
             },
