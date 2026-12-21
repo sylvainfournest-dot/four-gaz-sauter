@@ -704,21 +704,6 @@
                 Quel plat souhaitez-vous cuire ?
             </div>
 
-            <form id="search-form" class="search-row">
-                <div class="search-input-wrap">
-                    <input
-                        id="dish-search"
-                        class="search-input"
-                        type="text"
-                        autocomplete="off"
-                        placeholder="Ex : Poulet, Pizza, Gratin dauphinois, Cake, Meringues..."
-                    >
-                    <button id="clear-btn" type="button" class="clear-btn" aria-label="Effacer">×</button>
-                </div>
-                <button type="submit" class="search-btn">Régler</button>
-            </form>
-
-            <div id="search-feedback" class="feedback-msg"></div>
 
             <div class="presets-wrap">
                 <div class="presets-label">Sélection rapide (Notice officielle Sauter)</div>
@@ -777,7 +762,7 @@
                     <span id="result-badge" class="result-badge">Réglage recommandé</span>
                     <h2 id="dish-title" class="dish-title">Choisissez ou tapez un plat</h2>
                     <p id="dish-note" class="dish-note">
-                        Saisissez le nom d'un plat (ex : poulet, pizza, cake, lasagnes, gratin dauphinois) ou cliquez sur un bouton ci-dessus pour obtenir le réglage exact de votre four Sauter.
+                        Cliquez sur un plat de la notice Sauter ci-dessous pour obtenir le réglage de votre four.
                     </p>
 
                     <div class="stats-grid">
@@ -1063,10 +1048,6 @@
         /* =========================================================
            ÉLÉMENTS DOM
            ========================================================= */
-        const searchForm = document.getElementById('search-form');
-        const dishSearch = document.getElementById('dish-search');
-        const clearBtn = document.getElementById('clear-btn');
-        const searchFeedback = document.getElementById('search-feedback');
         const presetsGrid = document.getElementById('presets-grid');
 
         const dialKnob = document.getElementById('dial-knob');
@@ -1158,9 +1139,6 @@
             btn.dataset.id = dish.id;
             btn.textContent = dish.label;
             btn.addEventListener('click', () => {
-                dishSearch.value = dish.label;
-                clearBtn.classList.add('visible');
-                searchFeedback.classList.remove('visible');
                 applyDish(dish, dish.label, 'Notice officielle Sauter');
             });
             presetsGrid.appendChild(btn);
@@ -1178,89 +1156,6 @@
                     resRackLabel.textContent = RACK_LABELS[4];
                 }
             });
-        });
-
-        /* =========================================================
-           RECHERCHE LOCALE INSTANTANÉE
-           ========================================================= */
-        function normalize(str) {
-            return String(str || '')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/['’-]/g, ' ')
-                .trim();
-        }
-
-        function findDish(rawQuery) {
-            const q = normalize(rawQuery);
-            if (!q) return null;
-
-            let best = null;
-            let bestScore = 0;
-
-            for (const dish of DISHES) {
-                const labelNorm = normalize(dish.label);
-                if (labelNorm === q) return { dish, exact: true };
-                if (labelNorm.includes(q) && 80 > bestScore) {
-                    bestScore = 80;
-                    best = { dish, exact: true };
-                }
-
-                for (const kw of dish.keywords) {
-                    const kwNorm = normalize(kw);
-                    if (q === kwNorm) {
-                        return { dish, exact: true };
-                    }
-                    if (q.includes(kwNorm) && (60 + kwNorm.length) > bestScore) {
-                        bestScore = 60 + kwNorm.length;
-                        best = { dish, exact: false };
-                    } else if (kwNorm.includes(q) && q.length >= 3 && 45 > bestScore) {
-                        bestScore = 45;
-                        best = { dish, exact: false };
-                    }
-                }
-            }
-            return best;
-        }
-
-        function runSearch(rawQuery, showNotFound) {
-            const trimmed = rawQuery.trim();
-            if (!trimmed) {
-                clearBtn.classList.remove('visible');
-                searchFeedback.classList.remove('visible');
-                return;
-            }
-            clearBtn.classList.add('visible');
-
-            const match = findDish(trimmed);
-            if (match) {
-                searchFeedback.classList.remove('visible');
-                const title = match.exact
-                    ? match.dish.label
-                    : `${trimmed.charAt(0).toUpperCase() + trimmed.slice(1)} → ${match.dish.label}`;
-                const badge = match.exact ? 'Notice officielle Sauter' : 'Équivalent four gaz Sauter';
-                applyDish(match.dish, title, badge);
-            } else if (showNotFound) {
-                searchFeedback.textContent = `Aucun plat trouvé pour « ${trimmed} ». Essayez un mot simple (poulet, rôti, pizza, gratin, cake, tarte, poisson, lasagnes) ou cliquez sur un bouton ci-dessous.`;
-                searchFeedback.classList.add('visible');
-            }
-        }
-
-        searchForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            runSearch(dishSearch.value, true);
-        });
-
-        dishSearch.addEventListener('input', () => {
-            runSearch(dishSearch.value, false);
-        });
-
-        clearBtn.addEventListener('click', () => {
-            dishSearch.value = '';
-            clearBtn.classList.remove('visible');
-            searchFeedback.classList.remove('visible');
-            dishSearch.focus();
         });
 
         /* =========================================================
