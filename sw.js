@@ -1,4 +1,4 @@
-const CACHE = 'four-sauter-v4';
+const CACHE = 'four-sauter-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', (e) => {

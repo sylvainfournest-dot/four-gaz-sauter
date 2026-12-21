@@ -399,122 +399,6 @@
         }
 
         /* =========================================================
-           MINUTEUR INTÉGRÉ
-           ========================================================= */
-        .timer-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .timer-input-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--forest-800);
-        }
-
-        .timer-input {
-            width: 60px;
-            padding: 6px 8px;
-            text-align: center;
-            border-radius: 10px;
-            border: 1.5px solid var(--sage-300);
-            background: var(--sage-50);
-            color: var(--forest-950);
-            font-weight: 800;
-            font-size: 0.9rem;
-            font-family: inherit;
-        }
-
-        .timer-screen {
-            background: var(--forest-950);
-            border-radius: var(--radius-lg);
-            padding: 16px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            border: 1px solid var(--forest-800);
-        }
-
-        .timer-digits {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--sage-200);
-            letter-spacing: 0.04em;
-        }
-
-        .timer-status {
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 5px 10px;
-            border-radius: 999px;
-            background: var(--forest-800);
-            color: var(--sage-300);
-        }
-
-        .timer-status.running {
-            background: rgba(116, 198, 157, 0.2);
-            color: var(--sage-200);
-        }
-
-        .timer-status.paused {
-            background: rgba(217, 119, 6, 0.25);
-            color: #fcd34d;
-        }
-
-        .timer-status.done {
-            background: #f59e0b;
-            color: var(--forest-950);
-        }
-
-        .timer-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            flex: 1;
-            padding: 13px 16px;
-            border-radius: var(--radius-md);
-            border: none;
-            background: var(--forest-900);
-            color: var(--white);
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-primary:hover {
-            background: var(--forest-700);
-        }
-
-        .btn-secondary {
-            padding: 13px 16px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--sage-300);
-            background: var(--sage-100);
-            color: var(--forest-900);
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background: var(--sage-200);
-        }
-
-        /* =========================================================
            CARTE RÉCAPITULATIVE & GRADINS
            ========================================================= */
         .result-badge {
@@ -793,42 +677,6 @@
             left: 0;
         }
 
-        /* =========================================================
-           NOTIFICATION TOAST (REMPLACE ALERT)
-           ========================================================= */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--forest-900);
-            color: var(--white);
-            padding: 14px 18px;
-            border-radius: 16px;
-            box-shadow: 0 12px 30px rgba(13, 34, 25, 0.4);
-            border: 1px solid var(--sage-400);
-            display: none;
-            align-items: center;
-            gap: 12px;
-            z-index: 100;
-            max-width: 92vw;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .toast.visible {
-            display: flex;
-        }
-
-        .toast-close {
-            background: var(--forest-700);
-            color: var(--white);
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-        }
     </style>
 </head>
 <body>
@@ -880,7 +728,7 @@
 
         <!-- GRILLE PRINCIPALE -->
         <main class="main-grid">
-            <!-- COLONNE GAUCHE : CADRAN & MINUTEUR -->
+            <!-- COLONNE GAUCHE : CADRAN -->
             <div>
                 <!-- 3. CADRAN THERMOSTAT INTERACTIF -->
                 <section class="card dial-container">
@@ -920,32 +768,6 @@
                     <p class="dial-hint">Touchez un chiffre du cadran ou « GRILL » pour tester manuellement.</p>
                 </section>
 
-                <!-- 5. MINUTEUR INTÉGRÉ -->
-                <section class="card">
-                    <div class="timer-top">
-                        <div class="section-title" style="margin-bottom: 0;">
-                            <span class="dot"></span>
-                            Minuteur
-                        </div>
-                        <div class="timer-input-group">
-                            <label for="timer-minutes">Durée :</label>
-                            <input id="timer-minutes" class="timer-input" type="number" min="1" max="300" value="45">
-                            <span>min</span>
-                        </div>
-                    </div>
-
-                    <div class="timer-screen">
-                        <span id="timer-display" class="timer-digits">45:00</span>
-                        <span id="timer-status" class="timer-status">Prêt</span>
-                    </div>
-
-                    <div class="timer-actions">
-                        <button id="timer-start-btn" type="button" class="btn-primary">Démarrer</button>
-                        <button id="timer-reset-btn" type="button" class="btn-secondary">Réinitialiser</button>
-                        <a id="native-timer-link" class="btn-secondary" href="#" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">⏱ Minuteur du téléphone</a>
-                    </div>
-                    <p class="dial-hint" style="margin-top:10px;">Android : le lien lance le minuteur de l'horloge. iPhone : il lance le raccourci « Minuteur four » (à créer dans l'app Raccourcis, action « Démarrer un minuteur » avec l'entrée texte comme durée en minutes).</p>
-                </section>
             </div>
 
             <!-- COLONNE DROITE : RÉCAPITULATIF, GRADINS & MÉMO -->
@@ -1053,12 +875,6 @@
                 </section>
             </div>
         </main>
-    </div>
-
-    <!-- NOTIFICATION FIN DE MINUTEUR -->
-    <div id="toast" class="toast" role="alert">
-        <span id="toast-msg">Cuisson terminée ! Pensez à éteindre le four.</span>
-        <button id="toast-close" type="button" class="toast-close">OK</button>
     </div>
 
     <script>
@@ -1269,21 +1085,10 @@
         const resGasAdvice = document.getElementById('res-gas-advice');
         const resGrillTip = document.getElementById('res-grill-tip');
 
-        const timerMinutesInput = document.getElementById('timer-minutes');
-        const timerDisplay = document.getElementById('timer-display');
-        const timerStatus = document.getElementById('timer-status');
-        const timerStartBtn = document.getElementById('timer-start-btn');
-        const timerResetBtn = document.getElementById('timer-reset-btn');
-
         const memoToggle = document.getElementById('memo-toggle');
         const memoContent = document.getElementById('memo-content');
 
-        const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toast-msg');
-        const toastClose = document.getElementById('toast-close');
 
-        let timerInterval = null;
-        let remainingSeconds = 45 * 60;
 
         /* =========================================================
            FONCTIONS UI : CADRAN, GRADINS, AFFICHAGE
@@ -1341,14 +1146,6 @@
             updateRackVisualizer(dish.rack);
             setActiveChip(dish.id);
 
-            // Mise à jour du minuteur (si non en cours)
-            stopTimer();
-            timerMinutesInput.value = dish.duration;
-            updateNativeLink();
-            remainingSeconds = dish.duration * 60;
-            timerDisplay.textContent = formatTime(remainingSeconds);
-            timerStatus.textContent = 'Prêt';
-            timerStatus.className = 'timer-status';
         }
 
         /* =========================================================
@@ -1467,100 +1264,6 @@
         });
 
         /* =========================================================
-           MINUTEUR & BIP WEB AUDIO API
-           ========================================================= */
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function playBeep() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                [0, 0.35, 0.7].forEach(offset => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(780, ctx.currentTime + offset);
-                    gain.gain.setValueAtTime(0.22, ctx.currentTime + offset);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.28);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(ctx.currentTime + offset);
-                    osc.stop(ctx.currentTime + offset + 0.3);
-                });
-            } catch (_) {}
-        }
-
-        function showToast(message) {
-            toastMsg.textContent = message;
-            toast.classList.add('visible');
-            playBeep();
-        }
-
-        toastClose.addEventListener('click', () => toast.classList.remove('visible'));
-
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-            timerStartBtn.textContent = 'Démarrer';
-        }
-
-        timerMinutesInput.addEventListener('change', () => {
-            const m = Math.max(1, parseInt(timerMinutesInput.value, 10) || 1);
-            timerMinutesInput.value = m;
-            updateNativeLink();
-            if (!timerInterval) {
-                remainingSeconds = m * 60;
-                timerDisplay.textContent = formatTime(remainingSeconds);
-                timerStatus.textContent = 'Prêt';
-                timerStatus.className = 'timer-status';
-            }
-        });
-
-        timerStartBtn.addEventListener('click', () => {
-            if (timerInterval) {
-                stopTimer();
-                timerStartBtn.textContent = 'Reprendre';
-                timerStatus.textContent = 'En pause';
-                timerStatus.className = 'timer-status paused';
-                return;
-            }
-
-            if (remainingSeconds <= 0) {
-                remainingSeconds = (parseInt(timerMinutesInput.value, 10) || 30) * 60;
-            }
-
-            timerStartBtn.textContent = 'Pause';
-            timerStatus.textContent = 'En cours';
-            timerStatus.className = 'timer-status running';
-
-            timerInterval = setInterval(() => {
-                remainingSeconds--;
-                timerDisplay.textContent = formatTime(Math.max(0, remainingSeconds));
-                if (remainingSeconds <= 0) {
-                    stopTimer();
-                    timerStatus.textContent = 'Terminé';
-                    timerStatus.className = 'timer-status done';
-                    showToast('Cuisson terminée ! Pensez à éteindre le four.');
-                }
-            }, 1000);
-        });
-
-        timerResetBtn.addEventListener('click', () => {
-            stopTimer();
-            const m = Math.max(1, parseInt(timerMinutesInput.value, 10) || 30);
-            remainingSeconds = m * 60;
-            timerDisplay.textContent = formatTime(remainingSeconds);
-            timerStatus.textContent = 'Prêt';
-            timerStatus.className = 'timer-status';
-        });
-
-        /* =========================================================
            ACCORDÉON MÉMO
            ========================================================= */
         memoToggle.addEventListener('click', () => {
@@ -1572,20 +1275,8 @@
         /* =========================================================
            INITIALISATION PAR DÉFAUT
            ========================================================= */
-        function updateNativeLink() {
-            const link = document.getElementById('native-timer-link');
-            if (!link) return;
-            const mins = Math.max(1, parseInt(timerMinutesInput.value, 10) || 45);
-            if (/Android/i.test(navigator.userAgent)) {
-                link.href = `intent:#Intent;action=android.intent.action.SET_TIMER;category=android.intent.category.DEFAULT;i.android.intent.extra.alarm.LENGTH=${mins * 60};S.android.intent.extra.alarm.MESSAGE=Four;B.android.intent.extra.alarm.SKIP_UI=true;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.google.android.deskclock;end`;
-            } else {
-                link.href = `shortcuts://run-shortcut?name=${encodeURIComponent('Minuteur four')}&input=text&text=${mins}`;
-            }
-        }
-
         rotateDial('4');
         updateRackVisualizer(2);
-        updateNativeLink();
     </script>
     <script>
         if ('serviceWorker' in navigator) {
