@@ -1577,7 +1577,7 @@
             if (!link) return;
             const mins = Math.max(1, parseInt(timerMinutesInput.value, 10) || 45);
             if (/Android/i.test(navigator.userAgent)) {
-                link.href = `intent:#Intent;action=android.intent.action.SET_TIMER;i.android.intent.extra.alarm.LENGTH=${mins * 60};S.android.intent.extra.alarm.MESSAGE=Four;B.android.intent.extra.alarm.SKIP_UI=true;end`;
+                link.href = `intent:#Intent;action=android.intent.action.SET_TIMER;category=android.intent.category.DEFAULT;i.android.intent.extra.alarm.LENGTH=${mins * 60};S.android.intent.extra.alarm.MESSAGE=Four;B.android.intent.extra.alarm.SKIP_UI=true;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.google.android.deskclock;end`;
             } else {
                 link.href = `shortcuts://run-shortcut?name=${encodeURIComponent('Minuteur four')}&input=text&text=${mins}`;
             }
