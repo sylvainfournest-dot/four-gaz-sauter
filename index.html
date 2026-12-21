@@ -942,7 +942,9 @@
                     <div class="timer-actions">
                         <button id="timer-start-btn" type="button" class="btn-primary">Démarrer</button>
                         <button id="timer-reset-btn" type="button" class="btn-secondary">Réinitialiser</button>
+                        <a id="native-timer-link" class="btn-secondary" href="#" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">⏱ Minuteur du téléphone</a>
                     </div>
+                    <p class="dial-hint" style="margin-top:10px;">Android : le lien lance le minuteur de l'horloge. iPhone : il lance le raccourci « Minuteur four » (à créer dans l'app Raccourcis, action « Démarrer un minuteur » avec l'entrée texte comme durée en minutes).</p>
                 </section>
             </div>
 
@@ -1342,6 +1344,7 @@
             // Mise à jour du minuteur (si non en cours)
             stopTimer();
             timerMinutesInput.value = dish.duration;
+            updateNativeLink();
             remainingSeconds = dish.duration * 60;
             timerDisplay.textContent = formatTime(remainingSeconds);
             timerStatus.textContent = 'Prêt';
@@ -1510,6 +1513,7 @@
         timerMinutesInput.addEventListener('change', () => {
             const m = Math.max(1, parseInt(timerMinutesInput.value, 10) || 1);
             timerMinutesInput.value = m;
+            updateNativeLink();
             if (!timerInterval) {
                 remainingSeconds = m * 60;
                 timerDisplay.textContent = formatTime(remainingSeconds);
@@ -1568,8 +1572,20 @@
         /* =========================================================
            INITIALISATION PAR DÉFAUT
            ========================================================= */
+        function updateNativeLink() {
+            const link = document.getElementById('native-timer-link');
+            if (!link) return;
+            const mins = Math.max(1, parseInt(timerMinutesInput.value, 10) || 45);
+            if (/Android/i.test(navigator.userAgent)) {
+                link.href = `intent:#Intent;action=android.intent.action.SET_TIMER;i.android.intent.extra.alarm.LENGTH=${mins * 60};S.android.intent.extra.alarm.MESSAGE=Four;B.android.intent.extra.alarm.SKIP_UI=true;end`;
+            } else {
+                link.href = `shortcuts://run-shortcut?name=${encodeURIComponent('Minuteur four')}&input=text&text=${mins}`;
+            }
+        }
+
         rotateDial('4');
         updateRackVisualizer(2);
+        updateNativeLink();
     </script>
     <script>
         if ('serviceWorker' in navigator) {
